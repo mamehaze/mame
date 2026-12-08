@@ -784,17 +784,26 @@ void md_reactor_state::init_reactor()
 
 void md_pxp3_state::init_y519()
 {
-	m_romsize = memregion("maincpu")->bytes();
-	init_megadrie();
+    init_megadrie();
 
-	uint16_t *ROM = (uint16_t*)memregion("maincpu")->base();
-	int size = memregion("maincpu")->bytes();
+    uint16_t *ROM = (uint16_t*)memregion("maincpu")->base();
+    const int size = memregion("maincpu")->bytes();
 
-	for (int i = 0; i < size/2; i++)
-	{
-		ROM[i] = bitswap<16>(ROM[i], 15, 7, 14, 6,  13,  5,  12,  4,
-									 11, 3, 10,  2,  9,  1,  8,  0);
-	}
+    std::vector<uint16_t> buffer(size / 2);
+    for (int i = 0; i < size / 2; i++)
+        buffer[i] = bitswap<16>(ROM[i], 15, 7, 14, 6,  13,  5,  12,  4,
+                                        11, 3, 10,  2,  9,  1,  8,  0);
+
+    for (int i = 0; i < size / 2; i++)
+        ROM[i] = buffer[bitswap<26>(i, 23, 22, 17, 25, 21, 20, 19, 18, 24,
+                                       16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0)];
+
+    // only 3 bank lines are driven -> 64MiB used, menu in chunk 7
+    m_romsize = 0x4000000;
+    m_chunk_mask[0] = 0x0020; // A23
+    m_chunk_mask[1] = 0x2000; // A24
+    m_chunk_mask[2] = 0x4000; // A25
+    m_chunk_mask[3] = 0x0000; // not connected (masked off by m_romsize)
 }
 
 } // anonymous namespace
@@ -866,7 +875,7 @@ CONS( 2014, pxp3b,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, in
 CONS( 2015, pxp3d,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFT877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 CONS( 2017, pxp3c,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFAR877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 
-CONS( 201?, y519,      0,        0, md_firecore,    pxp3,      md_pxp3_state, init_y519,     "AtGames", "Mega Drive Classic Game Console (Firecore, batch Y519)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
+CONS( 201?, y519,      0,        0, md_firecore_6b, mahg156,   md_pxp3_state, init_y519,     "AtGames / Sega", "Mega Drive Classic Game Console (Firecore, batch Y519, 80-in-1)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 
 
 // reads from jumper port, like pxp3, but all 156 games are displayed on the first menu, no physical jumper
