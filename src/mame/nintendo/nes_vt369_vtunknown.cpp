@@ -1357,6 +1357,16 @@ ROM_START( rd5_240 )
 	ROM_FILL( 0x000, 0x100, 0x60) // RTS opcodes work
 ROM_END
 
+ROM_START( rd5_240a )
+	ROM_REGION( 0x800000, "mainrom", 0 )
+	ROM_LOAD( "25q64.u3", 0x00000, 0x800000, CRC(8b97195d) SHA1(3a0738ca0cd55c000f78b65c64d08e7e6ae79b20) )
+ROM_END
+
+ROM_START( hema200 )
+	ROM_REGION( 0x800000, "mainrom", 0 )
+	ROM_LOAD( "25q64.u3", 0x00000, 0x800000, CRC(acc9a9f8) SHA1(eca83bef789e8b9e13075588eb68fe7a94d9d527) )
+ROM_END
+
 ROM_START( myarccn )
 	ROM_REGION( 0x100000, "mainrom", 0 )
 	ROM_LOAD( "my_arcade_caveman_ninja.bin", 0x00000, 0x100000, CRC(dcc5590c) SHA1(a734cb9c81e58346ff5fa934347d7cb24a32cb39) )
@@ -2027,6 +2037,9 @@ CONS( 201?, lxcyber,    mc_tv200, 0,  vt36x_8mb, vt369, vt36x_state, empty_init,
 CONS( 201?, gtct885,    mc_tv200, 0,  vt36x_8mb_gtct885, vt369, vt36x_gtct885_state, empty_init, "Gaming Tech",  "Gaming Tech CT-885", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
  // similar to above, but with 40 extra games, menu is protected with code from extra ROM (although RTS opcodes seem to work)
 CONS( 201?, rd5_240,    0,        0,  vt36x_8mb_gtct885, vt369, vt36x_gtct885_state, empty_init, "Red5",         "Mini Arcade Machine 240-in-1 (Red5)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
+CONS( 201?, rd5_240a,   rd5_240,  0,  vt36x_8mb,         vt369, vt36x_state,         empty_init, "Red5",         "240-in-1 Handheld (Red5)", MACHINE_NOT_WORKING )
+
+CONS( 201?, hema200,    0,        0,  vt36x_8mb,         vt369, vt36x_state,         empty_init, "Hema", "200-in-1 Handheld (Hema)", MACHINE_NOT_WORKING )
 
 CONS( 201?, hkb502,   0,      0,  vt36x_4mb, vt369, vt36x_state, empty_init, "<unknown>", "HKB-502 268-in-1 (set 1)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 CONS( 201?, hkb502a,  hkb502, 0,  vt36x_4mb, vt369, vt36x_state, empty_init, "<unknown>", "HKB-502 268-in-1 (set 2)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
