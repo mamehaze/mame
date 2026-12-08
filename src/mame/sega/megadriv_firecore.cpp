@@ -688,6 +688,12 @@ ROM_START( pxp3d )
 	ROM_LOAD16_WORD_SWAP( "firecore pxp3 - nft 877666.bin", 0x0000000, 0x8000000, CRC(582e865d) SHA1(d20940c90e976286c8d1f62aa8bac63397124393) ) // glob, no clear IC position
 ROM_END
 
+ROM_START( pxp3e )
+	ROM_REGION(0x8000000, "maincpu", ROMREGION_ERASEFF)
+	ROM_LOAD16_WORD_SWAP( "pxp3 - nfp 877666 2017.bin", 0x0000000, 0x8000000, CRC(36cf002c) SHA1(14e56c9c30b6d2e2cf0873925cd4d2749de2e97c) ) // glob, no clear IC position
+ROM_END
+
+
 ROM_START( y519 )
 	ROM_REGION(0x8000000, "maincpu", ROMREGION_ERASEFF)
 	ROM_LOAD16_WORD_SWAP( "msp55lv100s.u1", 0x0000000, 0x8000000, CRC(9691aa6e) SHA1(e58519b0cc19f8ce00dc80016409867e5933f222) )
@@ -874,6 +880,7 @@ CONS( 201?, pxp3a,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, in
 CONS( 2014, pxp3b,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFAL877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 CONS( 2015, pxp3d,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFT877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 CONS( 2017, pxp3c,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFAR877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
+CONS( 2017, pxp3e,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFP877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 
 // has "Sega Mega Drive Arcade Classic Wireless Game Console" and "Manufactured by: Hantat Technology Limited" on the back of the base unit
 CONS( 201?, y519,      0,        0, md_firecore_6b, mahg156,   md_pxp3_state, init_y519,     "AtGames / Sega", "Mega Drive Classic Game Console (Firecore, batch Y519, 80-in-1)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
