@@ -1753,6 +1753,14 @@ ROM_START( 200in1fn )
 	ROM_LOAD( "200in1.u3", 0x000000, 0x1000000, CRC(9db30eac) SHA1(32cf7db7fc6a3facf59739b3fbe66c8bf1615ea3) )
 ROM_END
 
+ROM_START( miniso256 )
+	ROM_REGION( 0x1000000, "mainrom", 0 )
+	ROM_LOAD( "256in1.bin", 0x00000, 0x0400000, CRC(1955afb9) SHA1(100c7cf9eec831b491eb817892f6659759295866) )
+	ROM_CONTINUE(0x0800000, 0x0400000)
+	ROM_CONTINUE(0x0400000, 0x0400000)
+	ROM_CONTINUE(0x0c00000, 0x0400000)
+ROM_END
+
 void vt369_state::init_lxcmcypp()
 {
 	int size = memregion("mainrom")->bytes()/2;
@@ -1982,6 +1990,8 @@ CONS( 202?, s5_520,    0,  0,  vt4ffx_16mb,          vt369, vt4ffx_state, empty_
 CONS( 202?, 500in1hh,  0,  0,  vt4ffx_gbox2020_16mb, vt369, vt4ffx_state, empty_init, "<unknown>", "500-in-1 Handheld Game",  MACHINE_NOT_WORKING )
 // 32MByte ROM, but doesn't expect plain mapping
 CONS( 202?, 500in1gf,  0,  0,  vt4ffx_500in1gf,      vt369, vt4ffx_state, init_s10fake, "<unknown>", "500-in-1 Handheld Game (German / French / English / Chinese menu)",  MACHINE_NOT_WORKING )
+
+CONS( 202?, miniso256,  0,  0,  vt4ffx_16mb, vt369, vt4ffx_state, empty_init, "Miniso", "256-in-1 Handheld Game (Miniso)",  MACHINE_NOT_WORKING )
 
 // there were also 'F1' units, shaped like a car, ROM may or may not be the same
 CONS( 202?, f5_620,    0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, init_f5_620,   "<unknown>", "F5 Handheld Game Console (620-in-1)",  MACHINE_NOT_WORKING )
