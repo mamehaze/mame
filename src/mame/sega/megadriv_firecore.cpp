@@ -109,6 +109,7 @@ public:
 
 	void init_mahg156() ATTR_COLD;
 	void init_pxp3() ATTR_COLD;
+	void init_y519() ATTR_COLD;
 
 	DECLARE_INPUT_CHANGED_MEMBER(menu_changed);
 
@@ -242,6 +243,9 @@ uint16_t md_firecore_state::redkid_xregs_r(offs_t offset)
 {
 	if (!machine().side_effects_disabled())
 		LOGMASKED(LOG_XREGS, "%s: redkid_xregs_r %02x (unknown)\n", machine().describe_context(), offset);
+
+	if (offset == 0x19)
+		return 0xffff;
 
 	return m_xregs[offset];
 }
@@ -669,6 +673,27 @@ ROM_START( pxp3a )
 	ROM_LOAD16_WORD_SWAP( "pxp3_blue.bin", 0x0000000, 0x8000000, CRC(f5e36263) SHA1(98f551358be92591fa34304d97fbf48482801123) ) // glob, no clear IC position
 ROM_END
 
+ROM_START( pxp3b )
+	ROM_REGION(0x8000000, "maincpu", ROMREGION_ERASEFF)
+	ROM_LOAD16_WORD_SWAP( "firecore pxp3 - nfal 877666.bin", 0x0000000, 0x8000000, CRC(95867a3b) SHA1(31d8ac9acc832d04fff345aaeb1988bfc9cc44c5) ) // glob, no clear IC position
+ROM_END
+
+ROM_START( pxp3c )
+	ROM_REGION(0x8000000, "maincpu", ROMREGION_ERASEFF)
+	ROM_LOAD16_WORD_SWAP( "firecore pxp3 nfar 877666.bin", 0x0000000, 0x8000000, CRC(7f75700a) SHA1(b4ee3a6a56e76dad301f8b57649d554715cf5354) ) // glob, no clear IC position
+ROM_END
+
+ROM_START( pxp3d )
+	ROM_REGION(0x8000000, "maincpu", ROMREGION_ERASEFF)
+	ROM_LOAD16_WORD_SWAP( "firecore pxp3 - nft 877666.bin", 0x0000000, 0x8000000, CRC(582e865d) SHA1(d20940c90e976286c8d1f62aa8bac63397124393) ) // glob, no clear IC position
+ROM_END
+
+ROM_START( y519 )
+	ROM_REGION(0x8000000, "maincpu", ROMREGION_ERASEFF)
+	ROM_LOAD16_WORD_SWAP( "msp55lv100s.u1", 0x0000000, 0x8000000, CRC(9691aa6e) SHA1(e58519b0cc19f8ce00dc80016409867e5933f222) )
+ROM_END
+
+
 ROM_START( mdhh100 )
 	ROM_REGION(0x8000000, "maincpu", ROMREGION_ERASEFF)
 	ROM_LOAD16_WORD_SWAP( "s29gl01gp11tfir1.u13", 0x0000000, 0x8000000, CRC(564ab33a) SHA1(e455aaa9ed6f302d1ebe55b5202f983af612c415) )
@@ -756,6 +781,22 @@ void md_reactor_state::init_reactor()
 	}
 }
 
+
+void md_pxp3_state::init_y519()
+{
+	m_romsize = memregion("maincpu")->bytes();
+	init_megadrie();
+
+	uint16_t *ROM = (uint16_t*)memregion("maincpu")->base();
+	int size = memregion("maincpu")->bytes();
+
+	for (int i = 0; i < size/2; i++)
+	{
+		ROM[i] = bitswap<16>(ROM[i], 15, 7, 14, 6,  13,  5,  12,  4,
+									 11, 3, 10,  2,  9,  1,  8,  0);
+	}
+}
+
 } // anonymous namespace
 
 
@@ -821,6 +862,12 @@ CONS( 2009, reactmd,   0,        0, md_firecore_pal,    mdhh100, md_reactor_stat
 // game code is from the first menu, other menus have their own codes (which seem to be the same between units, even when the menu differs)
 CONS( 201?, pxp3,      0,        0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFAQ877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 CONS( 201?, pxp3a,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFS877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
+CONS( 2014, pxp3b,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFAL877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
+CONS( 2015, pxp3d,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFT877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
+CONS( 2017, pxp3c,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFAR877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
+
+CONS( 201?, y519,      0,        0, md_firecore,    pxp3,      md_pxp3_state, init_y519,     "AtGames", "Mega Drive Classic Game Console (Firecore, batch Y519)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
+
 
 // reads from jumper port, like pxp3, but all 156 games are displayed on the first menu, no physical jumper
 CONS( 201?, mahg156,   0,        0, md_firecore_6b, mahg156,   md_pxp3_state, init_mahg156,  "<unknown>", "Mini Arcade Handheld Game Console 2.8 Inch Screen Built in 156 Retro Games (Firecore)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
