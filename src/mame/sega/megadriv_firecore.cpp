@@ -626,6 +626,10 @@ ROM_START( dcat16 )
 	ROM_LOAD16_WORD_SWAP( "mg6025.u1", 0x000000,  0x800000, CRC(5453d673) SHA1(b9f8d849cbed81fe73525229f4897ccaeeb7a833) )
 ROM_END
 
+ROM_START( atgmd )
+	ROM_REGION(0x800000, "maincpu", ROMREGION_ERASEFF)
+	ROM_LOAD16_WORD_SWAP( "atgames.u2", 0x000000,  0x800000, CRC(5453d673) SHA1(b9f8d849cbed81fe73525229f4897ccaeeb7a833) )
+ROM_END
 
 ROM_START( mahg156 )
 	ROM_REGION(0x8000000, "maincpu", ROMREGION_ERASEFF)
@@ -859,6 +863,9 @@ CONS( 2012, atgame40,  0,        0, md_firecore_pal,    md_common, md_reactor_st
 // has an SD card slot? (the menu has an 'SD CARTRIDGE' entry, not emulated)
 // 8MiB flash only, menu at 0 (DMC-RK2-MST), the built-in games use the Firecore extended video mode
 CONS( 200?, dcat16,    0,        0, md_firecore,    mdhh100, md_reactor_state, init_atgame40,     "Firecore",  "D-CAT16 (Firecore handheld)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
+
+// green AtGames logo on unit, probably a 15-in-1 or 16-in-1 model 
+CONS( 200?, atgmd,     0,        0, md_firecore,    mdhh100, md_reactor_state, init_atgame40,     "AtGames",  "Mega Drive Game Console (AtGames, Firecore)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 
 // Two systems in one unit - Firecore Genesis and VT02/VT03
 CONS( 200?, sarc110,   0,        0, md_firecore_pal,    mdhh100, md_reactor_state, init_atgame40,  "<unknown>", "Super Arcade 101-in-1 (Firecore/VT hybrid, set 1)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
