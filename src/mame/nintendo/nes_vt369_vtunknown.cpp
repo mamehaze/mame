@@ -1325,6 +1325,11 @@ ROM_START( mc_cb280 )
 	ROM_LOAD( "w25q32.u5", 0x00000, 0x400000, CRC(c9541bdf) SHA1(f0ce46f18658ca5dbed881e5a80460e59820bbd0) )
 ROM_END
 
+ROM_START( rs8_260 )
+	ROM_REGION( 0x1000000, "mainrom", 0 )
+	ROM_LOAD( "mx29gl128eh.u2", 0x00000, 0x1000000, CRC(9e35aab7) SHA1(c3a62880f3e935b6d0b0919d7822929d03839fe6) )
+ROM_END
+
 ROM_START( unkra200 ) // "Winbond 25Q64FVSIG 1324" SPI ROM
 	ROM_REGION( 0x800000, "mainrom", 0 )
 	ROM_LOAD( "retro_machine_rom", 0x00000, 0x800000, CRC(0e824aa7) SHA1(957e98868559ecc22b3fa42c76692417b76bf132) )
@@ -2007,6 +2012,9 @@ CONS( 202?, miniso256,  0,  0,  vt4ffx_16mb, vt369, vt4ffx_state, empty_init, "M
 CONS( 202?, f5_620,    0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, init_f5_620,   "<unknown>", "F5 Handheld Game Console (620-in-1)",  MACHINE_NOT_WORKING )
 
 CONS( 202?, h12p1000,  0,        0,  vt4ffx_h12p1000,     vt369, vt4ffx_state, empty_init, "<unknown>", "H12 Pro 1000 in 1 Handheld Game Console", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
+
+CONS( 201?, rs8_260,   0,        0,  vt4ffx_16mb, vt369, vt4ffx_state, empty_init, "CoolBaby",   "CoolBaby RS-8 (260 in 1)", MACHINE_IMPERFECT_GRAPHICS )
+
 
 /*****************************************************************************
 * below are VT369 games that use SQI / SPI ROM
