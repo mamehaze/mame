@@ -88,6 +88,7 @@ public:
 
 	void nes_vt32_fp(machine_config &config) ATTR_COLD;
 	void nes_vt32_2mb(machine_config &config) ATTR_COLD;
+	void nes_vt32_4mb(machine_config &config) ATTR_COLD;
 	void nes_vt32_8mb(machine_config &config) ATTR_COLD;
 	void nes_vt32_16mb(machine_config &config) ATTR_COLD;
 	void nes_vt32_32mb(machine_config &config) ATTR_COLD;
@@ -319,6 +320,12 @@ void nes_vt32_unk_state::nes_vt32_2mb(machine_config &config)
 	m_soc->set_addrmap(AS_PROGRAM, &nes_vt32_unk_state::vt_external_space_map_2mbyte);
 }
 
+void nes_vt32_unk_state::nes_vt32_4mb(machine_config &config)
+{
+	nes_vt32_fp(config);
+	m_soc->set_addrmap(AS_PROGRAM, &nes_vt32_unk_state::vt_external_space_map_4mbyte);
+}
+
 void nes_vt32_unk_state::nes_vt32_8mb(machine_config &config)
 {
 	nes_vt32_fp(config);
@@ -509,6 +516,13 @@ ROM_START( tvkunio3 ) // blue unit
 	ROM_LOAD( "mx29lv160bt.u3", 0x00000, 0x200000, CRC(dcc4f44f) SHA1(18439fbaaf392664c506d41d5e2ec17fb5cbaa11) )
 ROM_END
 
+ROM_START( dgunl3278 )
+	ROM_REGION( 0x400000, "mainrom", 0 )
+	ROM_LOAD( "m29w320eb.u2", 0x00000, 0x400000, CRC(b98a6d39) SHA1(a2704ad939c6bc18ba4469f7d21523a747480c74) )
+ROM_END
+
+
+
 ROM_START( fingerd )
 	ROM_REGION( 0x2000000, "mainrom", 0 )
 	ROM_LOAD( "s29gl256n11tai02.u2", 0x00000, 0x2000000, CRC(58829d3c) SHA1(fab3b9914ec61f289509344b2d3f8a8b2f5bb5ba) )
@@ -533,6 +547,8 @@ CONS( 2015, rminitv,   0,  0,  nes_vt32_pal_32mb, nes_vt32, nes_vt32_unk_state, 
 CONS( 201?, dgunl3201, 0,  0,  nes_vt32_32mb, nes_vt32, nes_vt32_unk_state, empty_init, "dreamGEAR", "My Arcade Data East Classics - Pixel Classic (308-in-1) (DGUNL-3201)", MACHINE_NOT_WORKING ) // from a UK unit, single 32Mbyte bank!
 CONS( 201?, dgunl3202, 0,  0,  nes_vt32_32mb, nes_vt32, nes_vt32_unk_state, empty_init, "dreamGEAR", "My Arcade Data East Classics - Pixel Player (308-in-1) (DGUNL-3202)", MACHINE_NOT_WORKING ) // from a US unit single 32Mbyte bank!
 // There was also a 34-in-1 version of the Data East Classics in a mini-cabinet, NOT running on VT hardware, but using proper arcade ROMs, that one is reportedly running an old MAME build on an ARM SoC (although some sources say FBA)
+
+CONS( 202?, dgunl3278, 0,  0,  nes_vt32_4mb,  nes_vt32, nes_vt32_unk_state, empty_init, "dreamGear", "My Arcade Bases Loaded (7-in-1) (DGUNL-3278)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 
 CONS( 201?, gswl,   0,  0,  nes_vt32_32mb, nes_vt32, nes_vt32_unk_state, empty_init, "dreamGEAR", "My Arcade Gamestation Wireless (300-in-1)", MACHINE_NOT_WORKING ) // from a UK unit, single 32Mbyte bank!
 CONS( 201?, gswlde, 0,  0,  nes_vt32_32mb, nes_vt32, nes_vt32_unk_state, empty_init, "dreamGEAR", "My Arcade Gamestation Wireless - Data East Classics (308-in-1)", MACHINE_NOT_WORKING ) // from a UK unit, single 32Mbyte bank!
