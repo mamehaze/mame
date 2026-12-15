@@ -1733,6 +1733,11 @@ ROM_START( 500in1hh )
 	ROM_LOAD( "500in1.bin", 0x00000, 0x1000000, CRC(50f44c1a) SHA1(8ba3d2b71d0619b3ae45bcbcc6d58162f93b1069) )
 ROM_END
 
+ROM_START( vt248in1 )
+	ROM_REGION( 0x1000000, "mainrom", 0 )
+	ROM_LOAD( "200in1.bin", 0x00000, 0x1000000, CRC(dc55775b) SHA1(0084106028cdaed26ff3c24e692898091d80b17b) )
+ROM_END
+
 ROM_START( f5_620 )
 	ROM_REGION( 0x1000000, "mainrom", 0 )
 	ROM_LOAD( "f5_620in1.u4", 0x00000, 0x1000000, CRC(e3ec27c8) SHA1(d377ccf9bdbe60f6d484360b4b13c3b132628676) )
@@ -1986,7 +1991,9 @@ CONS( 202?, 500in1gf,  0,  0,  vt4ffx_500in1gf,      vt369, vt4ffx_state, init_s
 // there were also 'F1' units, shaped like a car, ROM may or may not be the same
 CONS( 202?, f5_620,    0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, init_f5_620,   "<unknown>", "F5 Handheld Game Console (620-in-1)",  MACHINE_NOT_WORKING )
 
-CONS( 202?, h12p1000,  0,        0,  vt4ffx_h12p1000,     vt369, vt4ffx_state, empty_init, "<unknown>", "H12 Pro 1000 in 1 Handheld Game Console", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
+CONS( 202?, h12p1000,  0,  0,  vt4ffx_h12p1000,    vt369, vt4ffx_state, empty_init,    "<unknown>", "H12 Pro 1000 in 1 Handheld Game Console", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
+
+CONS( 202?, vt248in1,  0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "<unknown>", "248-in-1 Handheld Console",  MACHINE_NOT_WORKING )
 
 /*****************************************************************************
 * below are VT369 games that use SQI / SPI ROM
