@@ -1741,7 +1741,12 @@ ROM_END
 
 ROM_START( vt248in1 )
 	ROM_REGION( 0x1000000, "mainrom", 0 )
-	ROM_LOAD( "200in1.bin", 0x00000, 0x1000000, CRC(dc55775b) SHA1(0084106028cdaed26ff3c24e692898091d80b17b) )
+	ROM_LOAD( "248in1.bin", 0x00000, 0x1000000, CRC(dc55775b) SHA1(0084106028cdaed26ff3c24e692898091d80b17b) )
+ROM_END
+
+ROM_START( vt333in1 )
+	ROM_REGION( 0x1000000, "mainrom", 0 )
+	ROM_LOAD( "333in1.u7", 0x00000, 0x1000000, CRC(9af99bab) SHA1(2d63e76458dd7cf24f9bc76064564fbec7f671e0) )
 ROM_END
 
 ROM_START( f5_620 )
@@ -1900,6 +1905,7 @@ CONS( 200?, lxcmc250,  0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, empty
 // JL2367-V1.03 20200228 on PCB, JL2377 on case
 CONS( 2020, jl2377,    0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, init_lxcmcypp, "Lexibook", "Compact Cyber Arcade - 250 in 1 (JL2377)", MACHINE_IMPERFECT_GRAPHICS )
 
+// 2013.04.02 date on PCB, 2011 on menu
 CONS( 2013, jungle140, 0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, empty_init, "JungleSoft", "140-in-1 (JungleSoft)", MACHINE_IMPERFECT_GRAPHICS )
 
 // GB-NO13-Main-VT389-2 on PCBs - uses higher resolution mode for the menus (twice hres and interlaced)
@@ -2002,6 +2008,8 @@ CONS( 202?, f5_620,    0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, init_f5_
 CONS( 202?, h12p1000,  0,  0,  vt4ffx_h12p1000,    vt369, vt4ffx_state, empty_init,    "<unknown>", "H12 Pro 1000 in 1 Handheld Game Console", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 
 CONS( 202?, vt248in1,  0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "<unknown>", "248-in-1 Handheld Console",  MACHINE_NOT_WORKING )
+
+CONS( 202?, vt333in1,  0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "<unknown>", "333-in-1 Handheld Console",  MACHINE_NOT_WORKING )
 
 /*****************************************************************************
 * below are VT369 games that use SQI / SPI ROM
