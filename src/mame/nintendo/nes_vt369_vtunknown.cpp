@@ -1744,6 +1744,14 @@ ROM_START( vt248in1 )
 	ROM_LOAD( "248in1.bin", 0x00000, 0x1000000, CRC(dc55775b) SHA1(0084106028cdaed26ff3c24e692898091d80b17b) )
 ROM_END
 
+ROM_START( miniso256 )
+	ROM_REGION( 0x1000000, "mainrom", 0 )
+	ROM_LOAD( "256in1.bin", 0x00000, 0x400000, CRC(1955afb9) SHA1(100c7cf9eec831b491eb817892f6659759295866) )
+	ROM_CONTINUE(0x800000, 0x400000)
+	ROM_CONTINUE(0x400000, 0x400000)
+	ROM_CONTINUE(0xc00000, 0x400000)
+ROM_END
+
 ROM_START( vt333in1 )
 	ROM_REGION( 0x1000000, "mainrom", 0 )
 	ROM_LOAD( "333in1.u7", 0x00000, 0x1000000, CRC(9af99bab) SHA1(2d63e76458dd7cf24f9bc76064564fbec7f671e0) )
@@ -2008,6 +2016,8 @@ CONS( 202?, f5_620,    0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, init_f5_
 CONS( 202?, h12p1000,  0,  0,  vt4ffx_h12p1000,    vt369, vt4ffx_state, empty_init,    "<unknown>", "H12 Pro 1000 in 1 Handheld Game Console", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 
 CONS( 202?, vt248in1,  0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "<unknown>", "248-in-1 Handheld Console",  MACHINE_NOT_WORKING )
+
+CONS( 202?, miniso256, 0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "Miniso", "256-in-1 Handheld Console",  MACHINE_NOT_WORKING )
 
 CONS( 202?, vt333in1,  0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "<unknown>", "333-in-1 Handheld Console",  MACHINE_NOT_WORKING )
 
