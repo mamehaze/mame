@@ -1238,6 +1238,12 @@ ROM_START( lxccplan ) // all games selectable
 	VT3XX_INTERNAL_NO_SWAP // not verified for this set, used for testing
 ROM_END
 
+ROM_START( jungle140 ) // all games selectable
+	ROM_REGION( 0x4000000, "mainrom", 0 )
+	ROM_LOAD( "jungle140.u2", 0x00000, 0x4000000, CRC(c1390acc) SHA1(942ae832fee770bcef57aa16de76943c8b57fad0) )
+
+	VT3XX_INTERNAL_NO_SWAP // not verified for this set, used for testing
+ROM_END
 
 ROM_START( red5mam )
 	ROM_REGION( 0x8000000, "mainrom", 0 )
@@ -1893,6 +1899,8 @@ CONS( 200?, lxcmc250,  0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, empty
 
 // JL2367-V1.03 20200228 on PCB, JL2377 on case
 CONS( 2020, jl2377,    0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, init_lxcmcypp, "Lexibook", "Compact Cyber Arcade - 250 in 1 (JL2377)", MACHINE_IMPERFECT_GRAPHICS )
+
+CONS( 2013, jungle140, 0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, empty_init, "JungleSoft", "140-in-1 (JungleSoft)", MACHINE_IMPERFECT_GRAPHICS )
 
 // GB-NO13-Main-VT389-2 on PCBs - uses higher resolution mode for the menus (twice hres and interlaced)
 // currently renders without high-res/interlace support
