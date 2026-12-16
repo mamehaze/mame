@@ -1238,6 +1238,12 @@ ROM_START( lxccplan ) // all games selectable
 	VT3XX_INTERNAL_NO_SWAP // not verified for this set, used for testing
 ROM_END
 
+ROM_START( jungle140 ) // all games selectable
+	ROM_REGION( 0x4000000, "mainrom", 0 )
+	ROM_LOAD( "jungle140.u2", 0x00000, 0x4000000, CRC(c1390acc) SHA1(942ae832fee770bcef57aa16de76943c8b57fad0) )
+
+	VT3XX_INTERNAL_NO_SWAP // not verified for this set, used for testing
+ROM_END
 
 ROM_START( red5mam )
 	ROM_REGION( 0x8000000, "mainrom", 0 )
@@ -1325,6 +1331,11 @@ ROM_START( mc_cb280 )
 	ROM_LOAD( "w25q32.u5", 0x00000, 0x400000, CRC(c9541bdf) SHA1(f0ce46f18658ca5dbed881e5a80460e59820bbd0) )
 ROM_END
 
+ROM_START( rs8_260 )
+	ROM_REGION( 0x1000000, "mainrom", 0 )
+	ROM_LOAD( "mx29gl128eh.u2", 0x00000, 0x1000000, CRC(9e35aab7) SHA1(c3a62880f3e935b6d0b0919d7822929d03839fe6) )
+ROM_END
+
 ROM_START( unkra200 ) // "Winbond 25Q64FVSIG 1324" SPI ROM
 	ROM_REGION( 0x800000, "mainrom", 0 )
 	ROM_LOAD( "retro_machine_rom", 0x00000, 0x800000, CRC(0e824aa7) SHA1(957e98868559ecc22b3fa42c76692417b76bf132) )
@@ -1355,6 +1366,16 @@ ROM_START( rd5_240 )
 	ROM_REGION( 0x100, "protection", 0 ) // data from additional 8-pin chip for protection
 	ROM_LOAD( "mystery chip.bin", 0x00000, 0x100, NO_DUMP )
 	ROM_FILL( 0x000, 0x100, 0x60) // RTS opcodes work
+ROM_END
+
+ROM_START( rd5_240a )
+	ROM_REGION( 0x800000, "mainrom", 0 )
+	ROM_LOAD( "25q64.u3", 0x00000, 0x800000, CRC(8b97195d) SHA1(3a0738ca0cd55c000f78b65c64d08e7e6ae79b20) )
+ROM_END
+
+ROM_START( hema200 )
+	ROM_REGION( 0x800000, "mainrom", 0 )
+	ROM_LOAD( "25q64.u3", 0x00000, 0x800000, CRC(acc9a9f8) SHA1(eca83bef789e8b9e13075588eb68fe7a94d9d527) )
 ROM_END
 
 ROM_START( myarccn )
@@ -1733,6 +1754,24 @@ ROM_START( 500in1hh )
 	ROM_LOAD( "500in1.bin", 0x00000, 0x1000000, CRC(50f44c1a) SHA1(8ba3d2b71d0619b3ae45bcbcc6d58162f93b1069) )
 ROM_END
 
+ROM_START( vt248in1 )
+	ROM_REGION( 0x1000000, "mainrom", 0 )
+	ROM_LOAD( "248in1.bin", 0x00000, 0x1000000, CRC(dc55775b) SHA1(0084106028cdaed26ff3c24e692898091d80b17b) )
+ROM_END
+
+ROM_START( miniso256 )
+	ROM_REGION( 0x1000000, "mainrom", 0 )
+	ROM_LOAD( "256in1.bin", 0x00000, 0x400000, CRC(1955afb9) SHA1(100c7cf9eec831b491eb817892f6659759295866) )
+	ROM_CONTINUE(0x800000, 0x400000)
+	ROM_CONTINUE(0x400000, 0x400000)
+	ROM_CONTINUE(0xc00000, 0x400000)
+ROM_END
+
+ROM_START( vt333in1 )
+	ROM_REGION( 0x1000000, "mainrom", 0 )
+	ROM_LOAD( "333in1.u7", 0x00000, 0x1000000, CRC(9af99bab) SHA1(2d63e76458dd7cf24f9bc76064564fbec7f671e0) )
+ROM_END
+
 ROM_START( f5_620 )
 	ROM_REGION( 0x1000000, "mainrom", 0 )
 	ROM_LOAD( "f5_620in1.u4", 0x00000, 0x1000000, CRC(e3ec27c8) SHA1(d377ccf9bdbe60f6d484360b4b13c3b132628676) )
@@ -1752,6 +1791,7 @@ ROM_START( 200in1fn )
 	ROM_REGION( 0x1000000, "mainrom", 0 )
 	ROM_LOAD( "200in1.u3", 0x000000, 0x1000000, CRC(9db30eac) SHA1(32cf7db7fc6a3facf59739b3fbe66c8bf1615ea3) )
 ROM_END
+
 
 void vt369_state::init_lxcmcypp()
 {
@@ -1889,6 +1929,9 @@ CONS( 200?, lxcmc250,  0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, empty
 // JL2367-V1.03 20200228 on PCB, JL2377 on case
 CONS( 2020, jl2377,    0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, init_lxcmcypp, "Lexibook", "Compact Cyber Arcade - 250 in 1 (JL2377)", MACHINE_IMPERFECT_GRAPHICS )
 
+// 2013.04.02 date on PCB, 2011 on menu
+CONS( 2013, jungle140, 0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, empty_init, "JungleSoft", "140-in-1 (JungleSoft)", MACHINE_IMPERFECT_GRAPHICS )
+
 // GB-NO13-Main-VT389-2 on PCBs - uses higher resolution mode for the menus (twice hres and interlaced)
 // currently renders without high-res/interlace support
 CONS( 2016, rtvgc300,  0,  0,  vt36x_32mb_2banks_lexi300, vt369, vt36x_state, empty_init,    "Lexibook", "Retro TV Game Console - 300 Games", MACHINE_IMPERFECT_GRAPHICS )
@@ -1986,7 +2029,15 @@ CONS( 202?, 500in1gf,  0,  0,  vt4ffx_500in1gf,      vt369, vt4ffx_state, init_s
 // there were also 'F1' units, shaped like a car, ROM may or may not be the same
 CONS( 202?, f5_620,    0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, init_f5_620,   "<unknown>", "F5 Handheld Game Console (620-in-1)",  MACHINE_NOT_WORKING )
 
-CONS( 202?, h12p1000,  0,        0,  vt4ffx_h12p1000,     vt369, vt4ffx_state, empty_init, "<unknown>", "H12 Pro 1000 in 1 Handheld Game Console", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
+CONS( 202?, h12p1000,  0,  0,  vt4ffx_h12p1000,    vt369, vt4ffx_state, empty_init,    "<unknown>", "H12 Pro 1000 in 1 Handheld Game Console", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
+
+CONS( 201?, rs8_260,   0,        0,  vt4ffx_16mb, vt369, vt4ffx_state, empty_init, "CoolBaby",   "CoolBaby RS-8 (260 in 1)", MACHINE_IMPERFECT_GRAPHICS )
+
+CONS( 202?, vt248in1,  0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "<unknown>", "248-in-1 Handheld Console",  MACHINE_NOT_WORKING )
+
+CONS( 202?, miniso256, 0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "Miniso", "256-in-1 Handheld Console",  MACHINE_NOT_WORKING )
+
+CONS( 202?, vt333in1,  0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "<unknown>", "333-in-1 Handheld Console",  MACHINE_NOT_WORKING )
 
 /*****************************************************************************
 * below are VT369 games that use SQI / SPI ROM
@@ -2017,6 +2068,9 @@ CONS( 201?, lxcyber,    mc_tv200, 0,  vt36x_8mb, vt369, vt36x_state, empty_init,
 CONS( 201?, gtct885,    mc_tv200, 0,  vt36x_8mb_gtct885, vt369, vt36x_gtct885_state, empty_init, "Gaming Tech",  "Gaming Tech CT-885", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
  // similar to above, but with 40 extra games, menu is protected with code from extra ROM (although RTS opcodes seem to work)
 CONS( 201?, rd5_240,    0,        0,  vt36x_8mb_gtct885, vt369, vt36x_gtct885_state, empty_init, "Red5",         "Mini Arcade Machine 240-in-1 (Red5)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
+CONS( 201?, rd5_240a,   rd5_240,  0,  vt36x_8mb,         vt369, vt36x_state,         empty_init, "Red5",         "240-in-1 Handheld (Red5)", MACHINE_NOT_WORKING )
+
+CONS( 201?, hema200,    0,        0,  vt36x_8mb,         vt369, vt36x_state,         empty_init, "Hema", "200-in-1 Handheld (Hema)", MACHINE_NOT_WORKING )
 
 CONS( 201?, hkb502,   0,      0,  vt36x_4mb, vt369, vt36x_state, empty_init, "<unknown>", "HKB-502 268-in-1 (set 1)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 CONS( 201?, hkb502a,  hkb502, 0,  vt36x_4mb, vt369, vt36x_state, empty_init, "<unknown>", "HKB-502 268-in-1 (set 2)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
