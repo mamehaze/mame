@@ -36064,6 +36064,7 @@ m82
 6578cjz1
 6578cjz2
 ablwikid
+cocacola
 bancook
 bandggcn
 bandgpad
@@ -36136,6 +36137,7 @@ sudopptv
 timetp36
 timetp7
 tvmjfc
+unk64in1
 vdogdeme
 vdogdemo
 vfootbal
@@ -36189,8 +36191,11 @@ dgun2573
 dgun2573a
 dgunl3201
 dgunl3202
+dgunl3278
 fcpocket
 fingerd
+gswl
+gswlde
 k10_2l
 k10_5l
 lxpc
@@ -36249,6 +36254,7 @@ goretropu12
 goretropu13
 gtct885
 h12p1000
+hema200
 hkb502
 hkb502a
 jl1810gr
@@ -36295,6 +36301,7 @@ mc_110cb
 mc_138cb
 mc_89in1
 mc_cb280
+miniso256
 mog_m320
 myarccn
 nesvt270
@@ -36305,8 +36312,10 @@ pactin
 pixel246
 rbbrite
 rd5_240
+rd5_240a
 red5mam
 retro620
+rs8_260
 rsps300
 rtvgc300
 rtvgc300cr
@@ -36356,6 +36365,7 @@ mc_9x6ss
 mc_hh210
 retro400
 rfcp168
+rs1_152
 wol260
 
 @source:nintendo/nss.cpp
@@ -41300,6 +41310,7 @@ twinktmb
 
 @source:sega/megadriv_firecore.cpp
 atgame40
+atgmd
 bfmk
 dcat16
 mahg156
@@ -41320,9 +41331,14 @@ mysinv
 mysinva
 pxp3
 pxp3a
+pxp3b
+pxp3c
+pxp3d
+pxp3e
 reactmd
 sarc110
 sarc110a
+y519
 
 @source:sega/megadriv_rad.cpp
 banmrid
@@ -48236,7 +48252,17 @@ dgun3944
 lxcymls
 lxcympp
 lxcymsm
+lxcymsw
+lxcymts
 lxcyrace
+lxpcfzsp
+lxpcit
+lxpcku
+lxpcsw
+lxpcswge
+lxpcswit
+lxpcswsp
+red5_150
 starbuck
 
 @source:tvgames/elan_eu3a05.cpp
@@ -48451,6 +48477,7 @@ myaatari
 galghdmi
 pachdmi
 tetrhdmi
+tetrhdmia
 
 @source:tvgames/pubint_storyreader.cpp
 pi_stry
