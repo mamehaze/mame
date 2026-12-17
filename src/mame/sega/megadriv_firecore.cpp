@@ -173,6 +173,10 @@ uint32_t md_reactor_state::get_external_bank_bits()
 
 uint16_t md_firecore_state::redkid_rom_r(offs_t offset)
 {
+	// GPIO 0x0800 configured as output and driven low = bus switched to the (empty/non-existant) cartridge slot
+	if ((m_gpio[1] & 0x0800) && !(m_gpio[0] & 0x0800))
+		return 0xffff;
+
 	uint32_t external_bank = get_external_bank_bits();
 
 	const uint32_t byteaddr = offset << 1;
@@ -879,8 +883,8 @@ CONS( 2012, atgame40,  0,        0, md_firecore_pal,    md_common, md_reactor_st
 // 8MiB flash only, menu at 0 (DMC-RK2-MST), the built-in games use the Firecore extended video mode
 CONS( 200?, dcat16,    0,        0, md_firecore,    mdhh100, md_reactor_state, init_atgame40,     "Firecore",  "D-CAT16 (Firecore handheld)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 
-// green AtGames logo on unit, probably a 15-in-1 or 16-in-1 model 
-CONS( 200?, atgmd,     0,        0, md_firecore,    mdhh100, md_reactor_state, init_atgame40,     "AtGames",  "Mega Drive Game Console (AtGames, Firecore)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
+// green AtGames logo on unit
+CONS( 200?, atgmd,     0,        0, md_firecore,    mdhh100, md_reactor_state, init_atgame40,     "AtGames",  "Mega Drive Game Console (AtGames, Firecore, 15-in-1)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 
 // Two systems in one unit - Firecore Genesis and VT02/VT03
 CONS( 200?, sarc110,   0,        0, md_firecore_pal,    mdhh100, md_reactor_state, init_atgame40,  "<unknown>", "Super Arcade 101-in-1 (Firecore/VT hybrid, set 1)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
