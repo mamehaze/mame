@@ -104,11 +104,12 @@ public:
 	md_pxp3_state(const machine_config &mconfig, device_type type, const char *tag) :
 		md_firecore_state(mconfig, type, tag),
 		m_io_menu(*this, "MENU"),
-		m_chunk_mask{ 0, 0, 0, 0 }
+		m_chunk_mask{ 0, 0, 0, 0, 0 }
 	{ }
 
 	void init_mahg156() ATTR_COLD;
 	void init_pxp3() ATTR_COLD;
+	void init_boyu() ATTR_COLD;
 	void init_y519() ATTR_COLD;
 
 	DECLARE_INPUT_CHANGED_MEMBER(menu_changed);
@@ -119,7 +120,7 @@ private:
 
 	required_ioport m_io_menu;
 
-	uint16_t m_chunk_mask[4];   // GPIO bits (in 0xa10104) driving flash A23, A24, A25, A26
+	uint16_t m_chunk_mask[5];   // GPIO bits (in 0xa10104) driving flash A23, A24, A25, A26, A27
 };
 
 /*
@@ -147,7 +148,7 @@ uint32_t md_pxp3_state::get_external_bank_bits()
 	const uint16_t data = m_gpio[0];
 	const uint16_t dir = m_gpio[1];
 	uint32_t chunk = 0;
-	for (int i = 0; i < 4; i++)
+	for (int i = 0; i < 5; i++)
 	{
 		const uint16_t mask = m_chunk_mask[i];
 		const bool level = (dir & mask) ? bool(data & mask) : true; // inputs are pulled high
@@ -697,6 +698,10 @@ ROM_START( pxp3e )
 	ROM_LOAD16_WORD_SWAP( "pxp3 - nfp 877666 2017.bin", 0x0000000, 0x8000000, CRC(36cf002c) SHA1(14e56c9c30b6d2e2cf0873925cd4d2749de2e97c) ) // glob, no clear IC position
 ROM_END
 
+ROM_START( boyup2p )
+	ROM_REGION(0x10000000, "maincpu", ROMREGION_ERASEFF)
+	ROM_LOAD16_WORD_SWAP( "boyu.bin", 0x0000000, 0x10000000, CRC(ac14e26f) SHA1(ed2d7b890096f6e483b750b8a6981625b3cc07d2) ) // BGA on subboard, no clear IC position
+ROM_END
 
 ROM_START( y519 )
 	ROM_REGION(0x8000000, "maincpu", ROMREGION_ERASEFF)
@@ -766,6 +771,16 @@ void md_pxp3_state::init_pxp3() // also mdhh100
 	init_megadriv();
 }
 
+void md_pxp3_state::init_boyu()
+{
+	m_romsize = memregion("maincpu")->bytes();
+	m_chunk_mask[0] = 0x0020; // A23
+	m_chunk_mask[1] = 0x0400; // A24
+	m_chunk_mask[2] = 0x0004; // A25
+	m_chunk_mask[3] = 0x0010; // A26
+	m_chunk_mask[4] = 0x0001; // A27
+	init_megadriv();
+}
 
 void md_reactor_state::init_atgame40()
 {
@@ -888,6 +903,8 @@ CONS( 2014, pxp3b,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, in
 CONS( 2015, pxp3d,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFT877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 CONS( 2017, pxp3c,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFAR877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 CONS( 2017, pxp3e,     pxp3,     0, md_firecore,    pxp3,      md_pxp3_state, init_pxp3,     "<unknown>", "PXP3 Slim Station (Firecore, NFP877666)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
+
+CONS( 201?, boyup2p,   0,        0, md_firecore,    mahg156,   md_pxp3_state, init_boyu,     "<unknown>", "BOYU P2P Pocket Light - Digital Pocket System", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 
 // has "Sega Mega Drive Arcade Classic Wireless Game Console" and "Manufactured by: Hantat Technology Limited" on the back of the base unit
 CONS( 201?, y519,      0,        0, md_firecore_6b, mahg156,   md_pxp3_state, init_y519,     "AtGames / Sega", "Mega Drive Classic Game Console (Firecore, batch Y519, 80-in-1)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
