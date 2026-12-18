@@ -1509,6 +1509,11 @@ ROM_START( asthh )
 	ROM_LOAD( "29dl800ba.u2", 0x000000, 0x100000, CRC(1fbad073) SHA1(e358d24e2e383a71b41fc4e0cbf9d8a7d09c4d9d) )
 ROM_END
 
+ROM_START( cmndohh )
+	ROM_REGION( 0x100000, "mainrom", 0 )
+	ROM_LOAD( "mbm29dl800ba.u2", 0x000000, 0x100000, CRC(7fd797a2) SHA1(1f7350e013e135cf8b23ca74c8a9cac3ca6e9382) )
+ROM_END
+
 ROM_START( retro620 )
 	ROM_REGION( 0x1000000, "mainrom", 0 )
 	ROM_LOAD( "620in1_retrofc.bin", 0x00000, 0x1000000, CRC(2698f4e5) SHA1(8b9551c22071c48a7ebc1635ca37ebe7a3b33c4b) ) // BGA on subboard
@@ -2007,6 +2012,9 @@ CONS( 202?, vibes240e,vibes240, 0,  vt4ffx_gbox2020_16mb,  vt369, vt4ffx_state, 
 
 // uses unsupported screen mode
 CONS( 202?, asthh,    0,        0,  vt4ffx_vibesswap_1mb, vt369, vt4ffx_state, empty_init, "<unknown>", "Asteroids: Classic Arcade Game", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
+
+// seems to be built on top of some kind of multigame bootleg
+CONS( 202?, cmndohh,  0,        0,  vt4ffx_vibesswap_1mb, vt369, vt4ffx_state, empty_init, "<unknown>", "Commando: Classic Arcade Game", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 
 // has TUI (holiday company) logo on packaging, no other manufacturer details
 CONS( 201?, tui240,   0,        0,  vt4ffx_gbox2020_8mb,   vt369, vt4ffx_state, init_tui240, "<unknown>",  "TUI 240-in-1", MACHINE_NOT_WORKING )
