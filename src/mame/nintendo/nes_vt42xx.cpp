@@ -522,6 +522,11 @@ ROM_START( jjfun365 )
 	ROM_LOAD( "s29gl128p10tfi01.u1", 0x00000, 0x1000000, CRC(d2744949) SHA1(72af5d644d700ebfbabd37c862a81058c4c9c2f3) )
 ROM_END
 
+ROM_START( 2pready )
+	ROM_REGION( 0x2000000, "mainrom", 0 )
+	ROM_LOAD( "s29gl064n90tfi04.u3", 0x00000, 0x800000, CRC(fa01a50c) SHA1(1d7b8ef61738b6894204dc4e7c47a03b05ff9a48) )
+ROM_END
+
 void nes_vt42xx_state::init_rfcp168()
 {
 	uint8_t *romdata = memregion("mainrom")->base();
@@ -602,6 +607,8 @@ CONS( 201?, rfcp168,  0,  0,  nes_vt42xx_16mb, nes_vt42xx, nes_vt42xx_state, ini
 
 // 060-91011011V8.0 SUPER-FC280 on PCB
 CONS( 2022, jjfun365, 0,  0,  nes_vt42xx_16mb, nes_vt42xx, nes_vt42xx_state, init_jjfun365,   "JJFun", "Retro FC Game Box 365-in-1",  MACHINE_NOT_WORKING )
+
+CONS( 201?, 2pready,  0,  0,  nes_vt42xx_8mb,  nes_vt42xx, nes_vt42xx_state, init_g9_666, "Funtime Gifts", "2 Player Ready Desktop Arcade (ET7820, 200-in-1)", MACHINE_NOT_WORKING )
 
 // these share the same bitswap, many duplicates, real game counts to be confirmed, graphical issues in some games
 CONS( 201?, g5_500,   0,  0,  nes_vt42xx_16mb, nes_vt42xx, nes_vt42xx_state, init_g9_666, "<unknown>", "G5 500 in 1 Handheld", MACHINE_NOT_WORKING )
