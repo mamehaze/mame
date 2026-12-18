@@ -1453,6 +1453,11 @@ ROM_START( pactin )
 	VT3XX_INTERNAL_NO_SWAP // not verified for this set, used for testing
 ROM_END
 
+ROM_START( pacarchh )
+	ROM_REGION( 0x800000, "mainrom", 0 )
+	ROM_LOAD( "p25q16sh.u1", 0x000000, 0x200000, CRC(0a7ee559) SHA1(53590f69480365cb1964043283316c364db7a634) )
+ROM_END
+
 ROM_START( tetrtin )
 	ROM_REGION( 0x100000, "mainrom", 0 )
 	ROM_LOAD( "25q80.u3", 0x00000, 0x100000, CRC(017a99b9) SHA1(e7f891762bbc3b80ae0f177654d8d066b7524bcd) )
@@ -2086,9 +2091,12 @@ CONS( 202?, 168pcase, 0,      0,  vt36x_4mb, vt369, vt36x_state, empty_init, "<u
 CONS( 201?, lxcap,    0,      0,  vt36x_8mb_lxcap, vt369, vt36x_tetrtin_state, empty_init, "Lexibook", "Cyber Arcade Pocket (JL1895)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 
 // seems to be running the NES version of Pac-Man with some extra splash screens, has extra protection (the same as lxcap)
-// pactin has broken gfx in cutscenes
+// pactin has broken gfx in cutscenes (needs checking against real device)
 CONS( 2021, pactin,     0,        0,  vt36x_1mb_tetrtin, vt369, vt36x_tetrtin_state, empty_init, "Fizz Creations", "Pac-Man Arcade in a Tin", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 CONS( 2021, tetrtin,    0,        0,  vt36x_1mb_tetrtin, vt369, vt36x_tetrtin_state, empty_init, "Fizz Creations", "Tetris Arcade in a Tin", MACHINE_IMPERFECT_GRAPHICS )
+
+// this version doesn't have the broken cutscene graphics
+CONS( 2021, pacarchh,   0,        0,  vt36x_swap_8mb,    vt369, vt36x_state,         empty_init, "Fizz Creations", "Pac-Man Arcade Handheld", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 
 // 2022 date on 'BL-867 PCB03' PCB, has extra protection?
 CONS( 2022, nesvt270,    0,  0,  vt36x_16mb_nesvt270, vt369, vt36x_tetrtin_state, empty_init, "<unknown>", "unknown VT3xx based 270-in-1 (BL-867 PCB03)", MACHINE_NOT_WORKING )
