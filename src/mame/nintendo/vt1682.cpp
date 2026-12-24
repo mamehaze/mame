@@ -6562,6 +6562,12 @@ ROM_START( cmpmx11 )
 	// this set doesn't use external banking, and expects the 8Mbytes to map straight
 ROM_END
 
+ROM_START( cmpkt30 )
+	ROM_REGION( 0x4000000, "mainrom", ROMREGION_ERASE00 )
+	ROM_LOAD( "cmp30in1.u3", 0x000000, 0x800000, CRC(2bc18659) SHA1(95efdbadfb39ae072783a1cef6e61d996615b2c9) )
+ROM_END
+
+
 } // anonymous namespace
 
 
@@ -6670,3 +6676,7 @@ CONS( 2007, cmpmx11,     0,        0,  mx10, mx10, vt1682_mx10_state, mx10_init,
 // only Jungle Soft is shown on box for manufacturer details, 30-in-1 versions also exist
 // see https://bootleggames.fandom.com/wiki/Classic_Max_Pocket for other units with these games
 CONS( 2007, cmpmx10,     0,        0,  mx10, mx10, vt1682_mx10_state, mx10_init, "Jungle Soft",    "Classic Max Pocket Mx-10 - 12 in 1 (vertical)", ROT270 | MACHINE_IMPERFECT_GRAPHICS )
+
+// a version of this also exists on VT36x hardware
+CONS( 2008, cmpkt30,     0,        0,  mx10, mx10, vt1682_mx10_state, mx10_init, "Jungle Soft",    "Classic Max Pocket - 30 in 1 (horizontal)", MACHINE_IMPERFECT_GRAPHICS )
+
