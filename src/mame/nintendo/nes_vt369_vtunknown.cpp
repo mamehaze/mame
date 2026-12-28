@@ -2043,7 +2043,7 @@ CONS( 202?, f5_620,    0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, init_f5_
 
 CONS( 202?, h12p1000,  0,  0,  vt4ffx_h12p1000,    vt369, vt4ffx_state, empty_init,    "<unknown>", "H12 Pro 1000 in 1 Handheld Game Console", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 
-CONS( 201?, rs8_260,   0,        0,  vt4ffx_16mb, vt369, vt4ffx_state, empty_init, "CoolBaby",   "CoolBaby RS-8 (260 in 1)", MACHINE_IMPERFECT_GRAPHICS )
+CONS( 201?, rs8_260,   0,        0,  vt4ffx_16mb, vt369, vt4ffx_state, empty_init, "CoolBaby",   "CoolBaby RS-8 (260 in 1)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 
 CONS( 202?, vt248in1,  0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "<unknown>", "Retro Gaming Console (248-in-1, Model 3-06-068-32)",  MACHINE_NOT_WORKING )
 
