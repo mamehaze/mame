@@ -6567,7 +6567,6 @@ ROM_START( cmpkt30 )
 	ROM_LOAD( "cmp30in1.u3", 0x000000, 0x800000, CRC(2bc18659) SHA1(95efdbadfb39ae072783a1cef6e61d996615b2c9) )
 ROM_END
 
-
 } // anonymous namespace
 
 
@@ -6679,4 +6678,3 @@ CONS( 2007, cmpmx10,     0,        0,  mx10, mx10, vt1682_mx10_state, mx10_init,
 
 // a version of this also exists on VT36x hardware
 CONS( 2008, cmpkt30,     0,        0,  mx10, mx10, vt1682_mx10_state, mx10_init, "Jungle Soft",    "Classic Max Pocket - 30 in 1 (horizontal)", MACHINE_IMPERFECT_GRAPHICS )
-

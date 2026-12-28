@@ -713,7 +713,6 @@ ROM_START( y519 )
 	ROM_LOAD16_WORD_SWAP( "msp55lv100s.u1", 0x0000000, 0x8000000, CRC(9691aa6e) SHA1(e58519b0cc19f8ce00dc80016409867e5933f222) )
 ROM_END
 
-
 ROM_START( mdhh100 )
 	ROM_REGION(0x8000000, "maincpu", ROMREGION_ERASEFF)
 	ROM_LOAD16_WORD_SWAP( "s29gl01gp11tfir1.u13", 0x0000000, 0x8000000, CRC(564ab33a) SHA1(e455aaa9ed6f302d1ebe55b5202f983af612c415) )
@@ -921,7 +920,6 @@ CONS( 201?, boyup2p,   0,        0, md_firecore,    mahg156,   md_pxp3_state, in
 
 // has "Sega Mega Drive Arcade Classic Wireless Game Console" and "Manufactured by: Hantat Technology Limited" on the back of the base unit
 CONS( 201?, y519,      0,        0, md_firecore_6b, mahg156,   md_pxp3_state, init_y519,     "AtGames / Sega", "Mega Drive Classic Game Console (Firecore, batch Y519, 80-in-1)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
-
 
 // reads from jumper port, like pxp3, but all 156 games are displayed on the first menu, no physical jumper
 CONS( 201?, mahg156,   0,        0, md_firecore_6b, mahg156,   md_pxp3_state, init_mahg156,  "<unknown>", "Mini Arcade Handheld Game Console 2.8 Inch Screen Built in 156 Retro Games (Firecore)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )

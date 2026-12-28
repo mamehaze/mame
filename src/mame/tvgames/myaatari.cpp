@@ -107,8 +107,6 @@ ROM_START( tetrhdmia )
 	ROM_LOAD( "s29al016j70tfi02.u2", 0x000000, 0x200000, CRC(82651abb) SHA1(c5870e5cba866c8c4d21f727868d088a2db6c3b5) )
 ROM_END
 
-
-
 } // anonymous namespace
 
 CONS( 2021, myaatari, 0, 0, myaatari, myaatari, myaatari_state, empty_init, "dreamGEAR", "My Arcade Atari (DGUNL-7013, Micro Player Pro)", MACHINE_NO_SOUND | MACHINE_NOT_WORKING )
