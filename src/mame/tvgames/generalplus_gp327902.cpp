@@ -259,4 +259,4 @@ CONS( 2016, fairicam, 0, 0, gp327902, gp327902, generalplus_gp327902_game_state,
 CONS( 2017, dswitch, 0, 0, gp327902, gp327902, generalplus_gp327902_game_state, init_spi, "Sega Toys", "Dream Switch", MACHINE_NO_SOUND | MACHINE_NOT_WORKING )
 
 // has GPNV header, unknown SoC
-CONS( 201?, atsoncam, 0, 0, gp327902, gp327902, generalplus_gp327902_game_state, init_spi, "Accutime", "Kids Interactive Camera: Sonic the Hedgehog", MACHINE_NO_SOUND | MACHINE_NOT_WORKING )
+CONS( 201?, atsoncam, 0, 0, gp327902, gp327902, generalplus_gp327902_game_state, init_spi, "Accutime", "Kids Interactive Camera: Sonic the Hedgehog (SNCC3009)", MACHINE_NO_SOUND | MACHINE_NOT_WORKING )

@@ -1940,7 +1940,7 @@ CONS( 200?, lxcmc250,  0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, empty
 CONS( 2020, jl2377,    0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, init_lxcmcypp, "Lexibook", "Compact Cyber Arcade - 250 in 1 (JL2377)", MACHINE_IMPERFECT_GRAPHICS )
 
 // 2013.04.02 date on PCB, 2011 on menu
-CONS( 2013, jungle140, 0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, empty_init, "JungleSoft", "140-in-1 (JungleSoft)", MACHINE_IMPERFECT_GRAPHICS )
+CONS( 2013, jungle140, 0,  0,  vt36x_32mb_2banks_lexi, vt369, vt36x_state, empty_init, "ZipStar / Jungle's", "ZipStar 140-in-1 (PCMX07)", MACHINE_IMPERFECT_GRAPHICS )
 
 // GB-NO13-Main-VT389-2 on PCBs - uses higher resolution mode for the menus (twice hres and interlaced)
 // currently renders without high-res/interlace support
@@ -2046,11 +2046,11 @@ CONS( 202?, h12p1000,  0,  0,  vt4ffx_h12p1000,    vt369, vt4ffx_state, empty_in
 
 CONS( 201?, rs8_260,   0,        0,  vt4ffx_16mb, vt369, vt4ffx_state, empty_init, "CoolBaby",   "CoolBaby RS-8 (260 in 1)", MACHINE_IMPERFECT_GRAPHICS )
 
-CONS( 202?, vt248in1,  0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "<unknown>", "248-in-1 Handheld Console",  MACHINE_NOT_WORKING )
+CONS( 202?, vt248in1,  0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "<unknown>", "Retro Gaming Console (248-in-1, Model 3-06-068-32)",  MACHINE_NOT_WORKING )
 
-CONS( 202?, miniso256, 0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "Miniso", "256-in-1 Handheld Console",  MACHINE_NOT_WORKING )
+CONS( 202?, miniso256, 0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "Miniso", "Ice Brick Series Transparent Handheld (256-in-1, GC26)",  MACHINE_NOT_WORKING )
 
-CONS( 202?, vt333in1,  0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "<unknown>", "333-in-1 Handheld Console",  MACHINE_NOT_WORKING )
+CONS( 202?, vt333in1,  0,  0,  vt4ffx_16mb,        vt369, vt4ffx_state, empty_init,    "<unknown>", "333-in-1 Handheld Console (JKT-JP02-256M-A3 PCB)",  MACHINE_NOT_WORKING )
 
 /*****************************************************************************
 * below are VT369 games that use SQI / SPI ROM
@@ -2083,7 +2083,7 @@ CONS( 201?, gtct885,    mc_tv200, 0,  vt36x_8mb_gtct885, vt369, vt36x_gtct885_st
 CONS( 201?, rd5_240,    0,        0,  vt36x_8mb_gtct885, vt369, vt36x_gtct885_state, empty_init, "Red5",         "Mini Arcade Machine 240-in-1 (Red5)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 CONS( 201?, rd5_240a,   rd5_240,  0,  vt36x_8mb,         vt369, vt36x_state,         empty_init, "Red5",         "240-in-1 Handheld (Red5)", MACHINE_NOT_WORKING )
 
-CONS( 201?, hema200,    0,        0,  vt36x_8mb,         vt369, vt36x_state,         empty_init, "Hema", "200-in-1 Handheld (Hema)", MACHINE_NOT_WORKING )
+CONS( 201?, hema200,    0,        0,  vt36x_8mb,         vt369, vt36x_state,         empty_init, "Hema", "Game Time Arcade Machine (200-in-1, Hema, BL-883-Z-V1.5 PCB)", MACHINE_NOT_WORKING )
 
 CONS( 201?, hkb502,   0,      0,  vt36x_4mb, vt369, vt36x_state, empty_init, "<unknown>", "HKB-502 268-in-1 (set 1)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
 CONS( 201?, hkb502a,  hkb502, 0,  vt36x_4mb, vt369, vt36x_state, empty_init, "<unknown>", "HKB-502 268-in-1 (set 2)", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_GRAPHICS )
