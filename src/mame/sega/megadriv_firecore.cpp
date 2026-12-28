@@ -724,6 +724,11 @@ ROM_START( msi_sf2 )
 	ROM_LOAD16_WORD_SWAP( "29lv320.bin", 0x000000, 0x400000, CRC(465b12f0) SHA1(7a058f6feb4f08f56ae0f7369c2ca9a9fe2ed40e) )
 ROM_END
 
+ROM_START( sf2mdhh )
+	ROM_REGION( 0x400000, "maincpu", 0 )
+	ROM_LOAD16_WORD_SWAP( "s29gl032.u13", 0x000000, 0x400000, CRC(5f940eb0) SHA1(31a0af85f45ab1afd4c2b348b1701a585ff125b4) )
+ROM_END
+
 ROM_START( bfmk )
 	ROM_REGION( 0x400000, "maincpu", 0 )
 	ROM_LOAD16_WORD_SWAP( "s29gl032.u2", 0x000000, 0x400000, CRC(d5346d32) SHA1(7aec036436e9941050ae33be3ac7d734cedf2de7) )
@@ -870,6 +875,9 @@ CONS( 2021, mateta,    matet,    0, md_firecore,    md_common, md_firecore_state
 
 // From a European unit but NTSC? - code is hacked from original USA Genesis game with region check still intact? (does the clone hardware always identify as such? or does the bypassed boot code skip the check?)
 CONS( 2018, msi_sf2,   0,        0, md_firecore_6b, msi_6b,    md_firecore_state, init_megadriv, "MSI / Capcom / Sega", "Street Fighter II: Special Champion Edition (MSI Plug & Play) (Europe)", MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
+
+// similar to above, but in handheld form
+CONS( 2018, sf2mdhh,   0,        0, md_firecore_6b, msi_6b,    md_firecore_state, init_megadriv, "<unknown>", "Street Fighter II: Special Champion Edition - Classic Arcade Handheld", MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
 
 // the Firecore video mode part doesn't work correctly, game can boot if you skip over it
 CONS( 2019, bfmk,      0,        0, md_firecore_6b, msi_6b,    md_firecore_state, init_megadriv, "Basic Fun", "Mortal Kombat: Arcade Classics", MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND | MACHINE_IMPERFECT_GRAPHICS )
