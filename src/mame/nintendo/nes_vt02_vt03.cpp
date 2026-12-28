@@ -1234,7 +1234,7 @@ ROM_START( mc_105te )
 	ROM_LOAD( "2011 super hik 105-in-1 turbo edition.prg", 0x00000, 0x800000, CRC(c0f85771) SHA1(8c4182b1de3be10dd895089823cc67a9d12589ef) )
 ROM_END
 
-ROM_START( unk64in1 )
+ROM_START( taikee64 )
 	ROM_REGION( 0x800000, "mainrom", 0 )
 	ROM_LOAD( "64in1.u3", 0x00000, 0x800000, CRC(41476fc0) SHA1(6e8124452d0f00e9497f90b88fed8a425d3144c8) )
 ROM_END
@@ -1620,8 +1620,8 @@ CONS( 200?, megapad,   0, 0,  nes_vt_waixing_2mb,        nes_vt, nes_vt_waixing_
 // 060303 date code on PCB
 CONS( 2006, ablmini,   0, 0,  nes_vt_waixing_alt_pal_8mb, nes_vt, nes_vt_waixing_alt_state, empty_init, "Advance Bright Ltd", "Double Players Mini Joystick 80-in-1 (MJ8500, ABL TV Game)", MACHINE_IMPERFECT_GRAPHICS )
 
-// 0055928 taikee-64in1 on side of box, from a UK unit, 20070207 on PCB
-CONS( 2007, unk64in1,  0, 0,  nes_vt_waixing_alt_pal_8mb, nes_vt, nes_vt_waixing_alt_state, empty_init, "Taikee", "64-in-1 Plug & Play TV Games", MACHINE_NOT_WORKING )
+// From a UK unit, "Taikee TK-8009A-MCU V1 20070110 TD-2K1564A0" on PCB   
+CONS( 2007, taikee64,  0, 0,  nes_vt_waixing_alt_pal_8mb, nes_vt, nes_vt_waixing_alt_state, empty_init, "Taikee", "64-in-1 Plug & Play TV Games", MACHINE_NOT_WORKING )
 
 CONS( 200?, solargm,   0,  0, nes_vt_waixing_alt_pal_8mb, nes_vt, nes_vt_waixing_alt_state, empty_init, "<unknown>", "Solar Games 80-in-1 (PAL)", MACHINE_IMPERFECT_GRAPHICS | MACHINE_IMPERFECT_SOUND ) // Solar Games logo is also found in the SunPlus based Millennium Arcade units
 
