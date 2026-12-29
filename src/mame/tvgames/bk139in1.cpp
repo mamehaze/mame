@@ -191,10 +191,11 @@ CONS( 2021, dgun3944, 0, 0, bk139in1, bk139in1, bk139in1_state, init_bk139in1, "
 // sold by Starbucks China, contains a bunch of NES hacks (including a version of Super Mario Bros) probably running on an emulator
 CONS( 2022, starbuck, 0, 0, bk139in1, bk139in1, bk139in1_state, init_bk139in1, "Subor",     "Starbucks x Subor (OEM Q2, China)",                       MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND )
 
-CONS( 2022, lxpcsw,   0, 0, bk139in1, bk139in1, bk139in1_state, init_bk139in1, "Lexibook",  "Power Console - Star Wars (JCG100SWi1, English/French)",  MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND )
-CONS( 2022, lxpcswsp, 0, 0, bk139in1, bk139in1, bk139in1_state, init_bk139in1, "Lexibook",  "Power Console - Star Wars (JCG100SWi2, English/Spanish)",  MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND )
-CONS( 2022, lxpcswge, 0, 0, bk139in1, bk139in1, bk139in1_state, init_bk139in1, "Lexibook",  "Power Console - Star Wars (JCG100SWi3, English/German)",  MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND )
-CONS( 2022, lxpcswit, 0, 0, bk139in1, bk139in1, bk139in1_state, init_bk139in1, "Lexibook",  "Power Console - Star Wars (JCG100SWi5, English/Italian)",  MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND )
+// some Power Console units run on VT32 instead (see nintendo/nes_vt32.cpp)
+CONS( 2022, lxpcsw,   0,      0, bk139in1, bk139in1, bk139in1_state, init_bk139in1, "Lexibook",  "Power Console - Star Wars (JCG100SWi1, English/French)",   MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND )
+CONS( 2022, lxpcswsp, lxpcsw, 0, bk139in1, bk139in1, bk139in1_state, init_bk139in1, "Lexibook",  "Power Console - Star Wars (JCG100SWi2, English/Spanish)",  MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND )
+CONS( 2022, lxpcswge, lxpcsw, 0, bk139in1, bk139in1, bk139in1_state, init_bk139in1, "Lexibook",  "Power Console - Star Wars (JCG100SWi3, English/German)",   MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND )
+CONS( 2022, lxpcswit, lxpcsw, 0, bk139in1, bk139in1, bk139in1_state, init_bk139in1, "Lexibook",  "Power Console - Star Wars (JCG100SWi5, English/Italian)",  MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND )
 
 CONS( 2022, lxpcku,   0, 0, bk139in1, bk139in1, bk139in1_state, init_bk139in1, "Lexibook",  "Power Console - Kuromi (JCG100HK1i1, English/French)",  MACHINE_NOT_WORKING | MACHINE_IMPERFECT_SOUND )
 
